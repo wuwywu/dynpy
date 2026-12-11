@@ -63,7 +63,13 @@ MSF 用法示例，右端函数和雅可比都接 gamma，右端函数里不使�
 import numpy as np
 from numba import njit
 
-from ..algorithms import RK4
+try:
+    from ..algorithms import RK4
+except ImportError:
+    import os, sys
+    here = os.path.dirname(os.path.abspath(__file__))   # 本文件所在目录
+    sys.path.append(os.path.dirname(here))             # 上一级目录
+    from algorithms import RK4
 
 
 # ============================== 数值雅可比 ==============================

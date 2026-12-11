@@ -14,7 +14,13 @@
 import numpy as np
 from numba import njit
 
-from ..tools.convert import to_dense
+try:
+    from ..tools.convert import to_dense
+except ImportError:
+    import os, sys
+    here = os.path.dirname(os.path.abspath(__file__))   # 本文件所在目录
+    sys.path.append(os.path.dirname(here))             # 上一级目录
+    from tools.convert import to_dense
 
 INFO = {
     'name': 'random_graph',

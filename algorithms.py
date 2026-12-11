@@ -51,6 +51,10 @@ solve 的统一签名
 from numba import njit
 from scipy.integrate import solve_ivp
 
+import warnings
+from numba.core.errors import NumbaExperimentalFeatureWarning
+warnings.filterwarnings("ignore", category=NumbaExperimentalFeatureWarning)
+
 
 @njit(cache=True)
 def Euler(fun, t, y, dt, *args):
